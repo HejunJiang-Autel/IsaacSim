@@ -1,0 +1,69 @@
+# 无人机仿真配置文件
+# Drone Simulation Configuration
+
+# 无人机物理参数
+drone:
+  mass: 1.0  # kg
+  arm_length: 0.25  # m
+  max_thrust: 20.0  # N
+  max_angular_velocity: 10.0  # rad/s
+  
+# 传感器配置
+sensors:
+  camera:
+    resolution: [640, 480]
+    fov: 90.0  # degrees
+    frequency: 30.0  # Hz
+    
+  lidar:
+    range_max: 50.0  # m
+    frequency: 10.0  # Hz
+    
+  imu:
+    frequency: 100.0  # Hz
+    
+# 控制参数
+control:
+  frequency: 50.0  # Hz
+  position_tolerance: 0.1  # m
+  orientation_tolerance: 0.1  # rad
+  
+# 外部规划器接口配置
+planner_interface:
+  type: "tcp"  # tcp, http, ros2
+  host: "localhost"
+  port: 8888
+  
+# 仿真环境配置
+simulation:
+  headless: false
+  renderer: "RaytracedLighting"
+  width: 1280
+  height: 720
+  
+# 测试场景配置
+test_scenario:
+  obstacles:
+    - position: [2, 0, 0.5]
+      size: [0.5, 0.5, 1.0]
+      color: [255, 0, 0]
+    - position: [-2, 1, 0.5]
+      size: [0.3, 0.3, 1.0]
+      color: [0, 255, 0]
+    - position: [0, -2, 0.5]
+      size: [0.4, 0.4, 1.0]
+      color: [0, 0, 255]
+      
+  target_points:
+    - [3, 3, 2]
+    - [-3, 3, 2]
+    - [3, -3, 2]
+    - [-3, -3, 2]
+    - [0, 0, 3]
+    
+# 规划器配置
+planner:
+  mode: "pose"  # pose, velocity, trajectory
+  waypoint_tolerance: 0.5  # m
+  max_velocity: 2.0  # m/s
+  max_acceleration: 1.0  # m/s²
